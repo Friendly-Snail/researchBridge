@@ -1,0 +1,225 @@
+{% extends "bootstrap/base.html" %}
+
+<!--
+    The extends statement above must be the first template instruction. It
+    reuses Flask-Bootstrap's document structure, CSS, and JavaScript.
+-->
+
+<!-- Import WTForms helpers once so child templates can call wtf.quick_form(). -->
+{% import "bootstrap/wtf.html" as wtf %}
+
+<!--
+    This template provides the shared layout for every Research Bridge page.
+    Individual page templates extend base.html and fill its app_content block.
+-->
+
+
+<!-- ============================== PAGE HEAD ============================== -->
+{% block head %}
+    <!-- Keep everything Flask-Bootstrap already places inside the head. -->
+    {{ super() }}
+
+    <!-- Make the layout use the device width on phones and tablets. -->
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <!-- Some mobile browsers use this color around the browser interface. -->
+    <meta
+        name="theme-color"
+        content="#102a43"
+    >
+
+    <!-- Load custom styles after Bootstrap so they can override its defaults. -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/main.css') }}"
+    >
+{% endblock %}
+
+
+<!--
+    PAGE TITLE
+    Flask-Bootstrap places this block inside the document's title element, so
+    the block itself should contain only text and no HTML elements or comments.
+-->
+{% block title %}
+    {{ title if title else 'Research Bridge' }}
+{% endblock %}
+
+
+<!-- ============================== SCRIPTS ================================ -->
+{% block scripts %}
+    <!-- Preserve Bootstrap's JavaScript, including the mobile navbar behavior. -->
+    {{ super() }}
+
+    <!-- Flask-Moment formats Python dates and times in the user's browser. -->
+    {{ moment.include_moment() }}
+{% endblock %}
+
+
+<!-- ============================ NAVIGATION =============================== -->
+{% block navbar %}
+    <nav
+        class="navbar navbar-default site-nav"
+        aria-label="Primary navigation"
+    >
+        <div class="container">
+            <div class="navbar-header">
+                <!--
+                    Bootstrap displays this button on small screens. Its target
+                    matches the id of the collapsible navigation below.
+                -->
+                <button
+                    type="button"
+                    class="navbar-toggle collapsed"
+                    data-toggle="collapse"
+                    data-target="#primary-nav"
+                    aria-controls="primary-nav"
+                    aria-expanded="false"
+                >
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+
+                <!-- Clicking the brand returns the user to the main index. -->
+                <a
+                    class="navbar-brand"
+                    href="{{ url_for('routes.index') }}"
+                >
+                    <!-- The R is decorative because the full name follows it. -->
+                    <span
+                        class="brand-mark"
+                        aria-hidden="true"
+                    >R</span>
+                    Research Bridge
+                </a>
+            </div>
+
+            <div
+                class="collapse navbar-collapse"
+                id="primary-nav"
+            >
+                <!-- Primary site actions displayed on the left. -->
+                <ul class="nav navbar-nav">
+                    <li>
+                        <a href="{{ url_for('routes.index') }}">
+                            <span
+                                class="glyphicon glyphicon-search nav-glyph"
+                                aria-hidden="true"
+                            ></span>
+                            Explore
+                        </a>
+                    </li>
+
+                    <!-- Only professors can create new research positions. -->
+                    {% if current_user.userType == 'Professor' %}
+                        <li>
+                            <a href="{{ url_for('routes.createPosition') }}">
+                                <span
+                                    class="glyphicon glyphicon-plus nav-glyph"
+                                    aria-hidden="true"
+                                ></span>
+                                Create position
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+
+                <!-- Account and administrative actions displayed on the right. -->
+                <ul class="nav navbar-nav navbar-right">
+                    <!-- Department heads can review unverified professors. -->
+                    {% if current_user.isHead %}
+                        <li>
+                            <a href="{{ url_for('auth.unverifiedProfs') }}">
+                                <span
+                                    class="glyphicon glyphicon-ok-circle nav-glyph"
+                                    aria-hidden="true"
+                                ></span>
+                                Verify professors
+                            </a>
+                        </li>
+                    {% endif %}
+
+                    <!-- Show login to visitors and account actions to signed-in users. -->
+                    {% if current_user.is_anonymous %}
+                        <li>
+                            <a href="{{ url_for('auth.login') }}">
+                                <span
+                                    class="glyphicon glyphicon-log-in nav-glyph"
+                                    aria-hidden="true"
+                                ></span>
+                                Log in
+                            </a>
+                        </li>
+                    {% else %}
+                        <li>
+                            <a href="{{ url_for(
+                                'routes.profile',
+                                profileId=current_user.id
+                            ) }}">
+                                <span
+                                    class="glyphicon glyphicon-user nav-glyph"
+                                    aria-hidden="true"
+                                ></span>
+                                Profile
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('auth.logout') }}">
+                                <span
+                                    class="glyphicon glyphicon-log-out nav-glyph"
+                                    aria-hidden="true"
+                                ></span>
+                                Log out
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+{% endblock %}
+
+
+<!-- =========================== MAIN CONTENT ============================== -->
+{% block content %}
+    <!-- The main landmark identifies the page's primary content. -->
+    <main
+        class="container site-main"
+        id="main-content"
+    >
+        <!--
+            Flask flash messages survive one redirect. They are useful for
+            confirmations and errors after submitting a form.
+        -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <!-- role="status" announces new messages to screen readers. -->
+                    <div
+                        class="alert alert-info"
+                        role="status"
+                    >
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Each child page places its unique content inside this block. -->
+        {% block app_content %}{% endblock %}
+    </main>
+
+    <!-- This footer is shared by every page that extends base.html. -->
+    <footer class="site-footer">
+        <div class="container">
+            Research Bridge &middot;
+            Connecting students with meaningful research
+        </div>
+    </footer>
+{% endblock %}

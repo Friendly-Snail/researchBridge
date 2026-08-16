@@ -1,0 +1,48 @@
+<tr>
+    <!--
+        The student's name identifies the row, so <th scope="row"> is more
+        meaningful than a generic <td>. Screen readers can use it as the row's
+        heading while the link opens that student's application.
+    -->
+    <th scope="row">
+        <a href="{{ url_for(
+            'routes.viewApplication',
+            appId=application.id
+        ) }}">
+            {{ application.student.firstName }}
+            {{ application.student.lastName }}
+        </a>
+    </th>
+
+    {# moment(...).format('LL') displays a readable localized date. #}
+    <td>
+        {{ moment(application.applyDate).format('LL') }}
+    </td>
+
+    <td>
+        <!--
+            A pending application may not have a decision date yet. Checking
+            first prevents Moment from receiving a missing value. The dash is
+            a clearer table placeholder than an empty cell.
+        -->
+        {% if application.decisionDate %}
+            {{ moment(application.decisionDate).format('LL') }}
+        {% else %}
+            <span aria-label="No decision date">&mdash;</span>
+        {% endif %}
+    </td>
+
+    <td>
+        <!--
+            data-status exposes the status to CSS without adding presentation
+            logic to this template. main.css uses it to color Accepted and
+            Rejected badges; all other values receive the default appearance.
+        -->
+        <span
+            class="status-badge"
+            data-status="{{ application.status }}"
+        >
+            {{ application.status }}
+        </span>
+    </td>
+</tr>

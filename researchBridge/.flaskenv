@@ -1,0 +1,2 @@
+FLASK_APP=researchBridge.py
+FLASK_DEBUG=1

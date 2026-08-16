@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+<!--
+    Extending base.html gives this page the shared document structure,
+    navigation bar, flash messages, styles, scripts, and footer.
+-->
+
+
+<!-- ============================= PAGE TITLE ============================= -->
+{% block title %}
+    Log In | Research Bridge
+{% endblock %}
+
+
+<!-- ============================= PAGE CONTENT =========================== -->
+{% block app_content %}
+    <!--
+        auth-shell limits the width of authentication pages and centers the
+        card. The visual rules for both classes are defined in main.css.
+    -->
+    <div class="auth-shell">
+        <!--
+            A section groups the login heading, description, form, and related
+            registration links into one meaningful region.
+        -->
+        <section class="auth-card">
+            <header>
+                <!-- An eyebrow is a small label that introduces the heading. -->
+                <p class="eyebrow">Welcome back</p>
+
+                <!-- Every page should have one clear primary heading. -->
+                <h1>Log in</h1>
+
+                <p class="page-subtitle">
+                    Continue exploring and managing research opportunities.
+                </p>
+            </header>
+
+            <!--
+                The route normally supplies a Flask-WTF form object. Keeping
+                this check prevents an undefined form from being rendered.
+            -->
+            {% if form %}
+                <!--
+                    quick_form() generates the form element, labels, controls,
+                    validation messages, CSRF token, and submit button.
+
+                    action="" submits the form back to the current URL.
+                    button_map applies Bootstrap's primary style to the field
+                    whose name is "submit".
+                -->
+                {{ wtf.quick_form(
+                    form,
+                    action="",
+                    button_map={
+                        'submit': 'primary'
+                    }
+                ) }}
+            {% endif %}
+
+            <!-- Secondary paths for visitors who do not have an account yet. -->
+            <div class="auth-links">
+                <strong>New to Research Bridge?</strong>
+
+                <p>
+                    <a href="{{ url_for('auth.registerStudent') }}">
+                        Create a student account
+                    </a>
+                    or
+                    <a href="{{ url_for('auth.registerProfessor') }}">
+                        register as a professor
+                    </a>.
+                </p>
+            </div>
+        </section>
+    </div>
+{% endblock %}

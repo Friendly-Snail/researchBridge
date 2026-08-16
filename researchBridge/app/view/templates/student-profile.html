@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block app_content %}
+    <h1>Student Profile</h1>
+
+    <div class="profile-info">
+        {% if current_user.id == user.id %}
+            <br>
+            <h1>{{ user.firstName }} {{ user.lastName }}'s Profile <a title="Edit Profile" href="{{url_for('routes.editProfile')}}"><img class="icon-hover" src="{{ url_for('static', filename = 'img//edit.png' )}}"></a></h1>
+        {% else %}
+            <h1>{{ user.firstName }} {{ user.lastName }}'s Profile</h1>
+        {% endif %}
+        <p><b>Email:</b> {{ user.email }}</p>
+        <p><b>Major:</b> {{ user.major }}</p>
+        <p><b>GPA:</b> {{ user.gpa }}</p>
+        <p><b>Graduation Date:</b> {{ user.gradDate }}</p>
+        <p><b>Languages:</b></p>
+        {% if user.languages.count() > 0 %}
+            {% for language in user.languages %}
+                {{ language.name }}
+                {% if not loop.last %}, {% endif %}
+            {% endfor %}
+        {% else %}
+            <p style="color: red; text-indent: 1%;"><b>No Languages Selected!</b></p>
+        {% endif %}
+            </p>
+        {% if user.bio %}
+            <h4>Bio:</h4>
+            <p>{{user.bio}}</p>
+        {%endif%}
+    </div>
+{% endblock %}

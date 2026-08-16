@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block app_content %}
+    <h1>Edit Student Profile</h1>
+    {% if form %}
+        <form method="post" action="">
+            {{ form.hidden_tag() }}
+            {{ form.firstName.label }}<br>
+            {{ form.firstName }}<br>
+            {% for error in form.firstName.errors %}
+                <span style="color: red;">[{{ error }}]</span>
+            {% endfor %}
+            <br>
+
+            {{ form.lastName.label }}<br>
+            {{ form.lastName }}<br>
+            {% for error in form.lastName.errors %}
+                <span style="color: red;">[{{ error }}]</span>
+            {% endfor %}
+            <br>
+            {{ form.wpiId.label }}<br>
+            {{ form.wpiId }}<br>
+            {% for error in form.wpiId.errors %}
+                <span style="color: red;">[{{ error }}]</span>
+            {% endfor %}
+            <br>
+
+            {{ form.major.label }}<br>
+            {{ form.major }}<br>
+            {% for error in form.major.errors %}
+                <span style="color: red;">[{{ error }}]</span>
+            {% endfor %}
+            <br>
+
+            {{ form.gradDate.label }}<br>
+            {{ form.gradDate }}<br>
+            {% for error in form.gradDate.errors %}
+                <span style="color: red;">[{{ error }}]</span>
+            {% endfor %}
+            <br>
+
+            {{ form.gpa.label }}<br>
+            {{ form.gpa }}<br>
+            {% for error in form.gpa.errors %}
+                <span style="color: red;">[{{ error }}]</span>
+            {% endfor %}
+            <br>
+
+            {{ form.address.label }}<br>
+            {{ form.address }}<br>
+            {% for error in form.address.errors %}
+                <span style="color: red;">[{{ error }}]</span>
+            {% endfor %}
+
+            {{ form.languages.label }}<br>
+            {{ form.languages }}<br>
+            {% for error in form.languages.errors %}
+                <span style="color: red;">[{{ error }}]</span>
+            {% endfor %}
+            <br>
+
+            {{ form.fields.label }}<br>
+            {{ form.fields }}<br>
+            {% for error in form.fields.errors %}
+                <span style="color: red;">[{{ error }}]</span>
+            {% endfor %}
+
+            {{ form.submit(class="button") }}
+        </form>
+    {% endif %}
+{% endblock %}

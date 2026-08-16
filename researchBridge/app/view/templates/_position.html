@@ -1,0 +1,118 @@
+<article class="position-card">
+    <!-- Card header: position name, professor, and weekly time commitment. -->
+    <header class="position-card__header">
+        <div>
+            <h2 class="position-card__title">
+                <!--
+                    url_for() generates the URL from a Flask route name. This
+                    is safer than manually writing a path that may later change.
+                -->
+                <a href="{{ url_for(
+                    'routes.position',
+                    positionId=position.id
+                ) }}">
+                    {{ position.title }}
+                </a>
+            </h2>
+
+            <a
+                class="position-card__professor"
+                href="{{ url_for(
+                    'routes.profile',
+                    profileId=position.professor.id
+                ) }}"
+            >
+                {{ position.professor.firstName }}
+                {{ position.professor.lastName }}
+            </a>
+        </div>
+
+        <span class="hours">
+            <!--
+                This icon is decorative because the text already explains its
+                meaning. aria-hidden prevents a screen reader from announcing it.
+            -->
+            <span
+                class="glyphicon glyphicon-time"
+                aria-hidden="true"
+            ></span>
+            {{ position.weeklyHours }} hrs/week
+        </span>
+    </header>
+
+    <!-- main.css limits long card descriptions to three visible lines. -->
+    <p class="position-card__description">
+        {{ position.description }}
+    </p>
+
+    <!--
+        A list is more meaningful than several unrelated paragraphs because
+        these items form one collection of position requirements.
+    -->
+    <ul
+        class="tag-list"
+        aria-label="Required skills and research fields"
+    >
+        <!-- Create one blue tag for each required programming language. -->
+        {% for language in position.languages %}
+            <li class="tag">
+                {{ language.name }}
+            </li>
+        {% endfor %}
+
+        <!-- Create one green tag for each related research field. -->
+        {% for field in position.fields %}
+            <li class="tag tag-field">
+                {{ field.name }}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <!-- Card footer: details link and an action based on the signed-in user. -->
+    <footer class="position-card__footer">
+        <a href="{{ url_for(
+            'routes.position',
+            positionId=position.id
+        ) }}">
+            View details
+            <span aria-hidden="true">&rarr;</span>
+        </a>
+
+        <!-- Students can either apply or review an existing application. -->
+        {% if current_user.userType == 'Student' %}
+            {% if current_user.hasAppliedTo(position.id) %}
+                <a
+                    class="btn btn-secondary btn-sm"
+                    href="{{ url_for(
+                        'routes.viewApplication',
+                        appId=position.applications.first().id
+                    ) }}"
+                >
+                    View application
+                </a>
+            {% else %}
+                <a
+                    class="btn btn-sm"
+                    href="{{ url_for(
+                        'routes.apply',
+                        positionId=position.id
+                    ) }}"
+                >
+                    Apply now
+                </a>
+            {% endif %}
+
+        <!-- Only the professor who owns this position receives an edit link. -->
+        {% elif current_user.id == position.professor.id %}
+            <a
+                class="btn btn-secondary btn-sm"
+                href="{{ url_for(
+                    'routes.editPosition',
+                    positionId=position.id
+                ) }}"
+            >
+                Edit
+            </a>
+        {% endif %}
+    </footer>
+</article>

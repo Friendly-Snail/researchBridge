@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block app_content %}
+    <h1>{{ application.student.firstName }} {{ application.student.lastName }}'s Application to {{ application.position.title }}</h1>
+    <h3><a href="{{ url_for('routes.profile', profileId=application.student.id) }}">View Student's Profile</a></h3>
+
+    <h3>Apply Date</h3>
+    <p>{{ moment(application.applyDate).format('LL') }}</p>
+
+    <h3>Recomending Professor</h3>
+    <p>{{application.recomendingProfName}}</p>
+    <p>{{application.recomendingProfEmail}}</p>
+
+    <h3>Cover Letter</h3>
+    <p>{{ application.statement }}</p>
+    
+    <hr>
+
+    <h3>Status</h3>
+    <p>{{ application.status }}</p>
+
+    <h4>Most Recent Decision Date</h4>
+    <p>{{ moment(application.decisionDate).format('LL') }}</p>
+    {% if current_user.userType == "Professor" %}
+        <form action="{{url_for('routes.applicationStatusUpdate', appId=application.id)}}" method="post">
+            {{ form.hidden_tag() }}
+            <h4>Change Status:</h4>
+            {{ form.changeStatus }} {{ form.submit }}
+        </form>
+    {% endif %}
+{% endblock %}

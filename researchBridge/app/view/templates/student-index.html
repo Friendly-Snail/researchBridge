@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+<!--
+    Extending base.html gives this page the shared navigation, flash messages,
+    styles, scripts, content container, and footer.
+-->
+
+
+<!-- ============================= PAGE TITLE ============================= -->
+{% block title %}
+    Explore Research Positions | Research Bridge
+{% endblock %}
+
+
+<!-- ============================= PAGE CONTENT =========================== -->
+{% block app_content %}
+    <!-- Introduce the page before its filters and search results. -->
+    <header class="page-header-row">
+        <div>
+            <!-- The eyebrow is a short category label above the main heading. -->
+            <p class="eyebrow">Opportunities</p>
+
+            <!-- A page should normally have one primary h1 heading. -->
+            <h1 class="page-title">Find your next research project</h1>
+
+            <p class="page-subtitle">
+                Explore open positions and connect your skills with faculty
+                research.
+            </p>
+        </div>
+    </header>
+
+    <!-- Bootstrap's row contains the filter column and results column. -->
+    <div class="row">
+        <!--
+            The filter appears first in the HTML so it appears before the
+            results on phones. On desktop, col-md-push-9 moves this three-column
+            sidebar to the right side of the twelve-column Bootstrap grid.
+        -->
+        <aside
+            class="col-md-3 col-md-push-9"
+            aria-labelledby="filter-heading"
+        >
+            <div class="filter-card">
+                <!-- h2 correctly follows the page's h1 heading. -->
+                <h2 id="filter-heading">Filter positions</h2>
+
+                <!--
+                    Submitting with POST sends the selected filter values to
+                    the index route without placing them in the URL.
+                -->
+                <form
+                    action="{{ url_for('routes.index') }}"
+                    method="post"
+                >
+                    <!--
+                        hidden_tag() renders hidden Flask-WTF fields, including
+                        the CSRF token that protects the form from forged posts.
+                    -->
+                    {{ form.hidden_tag() }}
+
+                    <!-- ======================= FIELD FILTERS ======================= -->
+                    <div class="form-group">
+                        <!--
+                            Rendering the WTForms label object preserves its
+                            for attribute and connection to the form field.
+                        -->
+                        {{ form.fields.label }}
+                        {{ form.fields }}
+
+                        <!-- Display every validation error associated with this field. -->
+                        {% for error in form.fields.errors %}
+                            <span
+                                class="field-error"
+                                role="alert"
+                            >
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+                    </div>
+
+                    <!-- ====================== LANGUAGE FILTERS ===================== -->
+                    <div class="form-group">
+                        {{ form.languages.label }}
+                        {{ form.languages }}
+
+                        {% for error in form.languages.errors %}
+                            <span
+                                class="field-error"
+                                role="alert"
+                            >
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+                    </div>
+
+                    <!-- btn-block makes the submit button fill the filter card. -->
+                    {{ form.submit(class='btn btn-block') }}
+                </form>
+            </div>
+        </aside>
+
+        <!--
+            col-md-pull-3 moves this nine-column region left on desktop to make
+            room for the sidebar that was pushed right.
+        -->
+        <section
+            class="col-md-9 col-md-pull-3"
+            aria-labelledby="positions-heading"
+        >
+            <!--
+                The section needs a heading for document structure. Bootstrap's
+                sr-only class keeps it available to screen readers without
+                repeating the visible page title.
+            -->
+            <h2
+                class="sr-only"
+                id="positions-heading"
+            >
+                Research positions
+            </h2>
+
+            <!-- A non-empty positions collection is truthy in Jinja. -->
+            {% if positions %}
+                <div class="positions-grid">
+                    <!-- Render one reusable card for every matching position. -->
+                    {% for position in positions %}
+                        <!--
+                            The included partial receives the current loop's
+                            position variable from this template's context.
+                        -->
+                        {% include '_position.html' %}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <!-- Explain an empty result instead of leaving a blank region. -->
+                <div class="empty-state">
+                    <h3>No matching positions</h3>
+
+                    <p>
+                        Try clearing one or more filters to see additional
+                        opportunities.
+                    </p>
+                </div>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}

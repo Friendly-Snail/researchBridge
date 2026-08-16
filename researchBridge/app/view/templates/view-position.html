@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+<!--
+    Extending base.html supplies the shared navigation, flash messages, styles,
+    scripts, content container, and footer.
+-->
+
+
+<!--
+    PAGE TITLE
+    The position title gives each browser tab a descriptive name. This block is
+    inserted inside the document's title element, so it contains only text.
+-->
+{% block title %}
+    {{ position.title }} | Research Bridge
+{% endblock %}
+
+
+<!-- ============================= PAGE CONTENT =========================== -->
+{% block app_content %}
+    <!--
+        The page header combines the opportunity's identity with the action
+        available to the current user. main.css stacks these areas on phones.
+    -->
+    <header class="page-header-row">
+        <div>
+            <p class="eyebrow">Research opportunity</p>
+
+            <!-- The database value becomes the page's one primary heading. -->
+            <h1 class="page-title">
+                {{ position.title }}
+            </h1>
+
+            <p class="page-subtitle">
+                <!--
+                    The clock icon is decorative because the text communicates
+                    the same meaning, so screen readers should ignore the icon.
+                -->
+                <span
+                    class="glyphicon glyphicon-time"
+                    aria-hidden="true"
+                ></span>
+                {{ position.weeklyHours }} hours per week
+            </p>
+        </div>
+
+        <!-- ======================= USER ACTIONS ========================= -->
+        <div>
+            <!-- Professors receive a direct link to edit the position. -->
+            {% if current_user.userType == 'Professor' %}
+                <a
+                    class="btn"
+                    href="{{ url_for(
+                        'routes.editPosition',
+                        positionId=position.id
+                    ) }}"
+                >
+                    Edit position
+                </a>
+            {% else %}
+                <!--
+                    A student who already applied should review that application
+                    instead of creating a duplicate application.
+                -->
+                {% if current_user.hasAppliedTo(position.id) %}
+                    <a
+                        class="btn btn-secondary"
+                        href="{{ url_for(
+                            'routes.viewApplication',
+                            appId=position.applications.first().id
+                        ) }}"
+                    >
+                        View application
+                    </a>
+                {% else %}
+                    <a
+                        class="btn"
+                        href="{{ url_for(
+                            'routes.apply',
+                            positionId=position.id
+                        ) }}"
+                    >
+                        Apply now
+                    </a>
+                {% endif %}
+            {% endif %}
+        </div>
+    </header>
+
+
+    <!-- ========================= POSITION DETAILS ======================= -->
+    <!--
+        A shared card visually groups the description, research fields, and
+        technical requirements. Each subsection has its own h2 heading.
+    -->
+    <div class="detail-card">
+        <section
+            class="detail-section"
+            aria-labelledby="about-position-heading"
+        >
+            <h2 id="about-position-heading">About this position</h2>
+
+            <!-- white-space: pre-line in main.css preserves entered line breaks. -->
+            <p class="detail-body">
+                {{ position.description }}
+            </p>
+        </section>
+
+        <section
+            class="detail-section"
+            aria-labelledby="research-fields-heading"
+        >
+            <h2 id="research-fields-heading">Research fields</h2>
+
+            <!-- A list communicates that these tags form one related group. -->
+            <ul class="tag-list">
+                {% for field in position.fields %}
+                    <li class="tag tag-field">
+                        {{ field.name }}
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section
+            class="detail-section"
+            aria-labelledby="languages-heading"
+        >
+            <h2 id="languages-heading">Languages and tools</h2>
+
+            <!--
+                .all() retrieves the related language records before Jinja
+                repeats one list item for each record.
+            -->
+            <ul class="tag-list">
+                {% for language in position.languages.all() %}
+                    <li class="tag">
+                        {{ language.name }}
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    </div>
+
+
+    <!-- =========================== APPLICATIONS ========================= -->
+    <!-- Application information is only displayed in the professor view. -->
+    {% if current_user.userType == 'Professor' %}
+        <section aria-labelledby="applications-heading">
+            <h2
+                class="section-heading"
+                id="applications-heading"
+            >
+                Applications
+            </h2>
+
+            <div class="panel-card">
+                <!--
+                    table-responsive lets a wide table scroll horizontally on
+                    small screens instead of overflowing the page.
+                -->
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <!--
+                            A visually hidden caption gives assistive technology
+                            a concise description of the table's purpose.
+                        -->
+                        <caption class="sr-only">
+                            Applications submitted for {{ position.title }}
+                        </caption>
+
+                        <thead>
+                            <tr>
+                                <!-- scope="col" identifies each column heading. -->
+                                <th scope="col">Student</th>
+                                <th scope="col">Applied</th>
+                                <th scope="col">Decision</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <!--
+                                Each application is rendered by a reusable
+                                partial that produces one complete table row.
+                            -->
+                            {% for application in position.applications.all() %}
+                                {% include '_application.html' %}
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}

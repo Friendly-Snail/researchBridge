@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block app_content %}
+    <h1>Update Position</h1>
+
+    {% if form %}
+        <div class="row">
+            <div class="col-md-4">
+                <form action="" method="post">
+                    {{ form.hidden_tag() }}
+
+                    {{ form.title.label }}<br>
+                    {{ form.title }}<br>
+                    {% for error in form.title.errors %}
+                        <span style="color: red;">[{{ error }}]</span>
+                    {% endfor %}
+                    <br>
+
+                    {{ form.weeklyHours.label }}<br>
+                    {{ form.weeklyHours }}<br>
+                    {% for error in form.weeklyHours.errors %}
+                        <span style="color: red;">[{{ error }}]</span>
+                    {% endfor %}
+                    <br>
+
+                    {{ form.description.label }}<br>
+                    {{ form.description }}<br>
+                    {% for error in form.description.errors %}
+                        <span style="color: red;">[{{ error }}]</span>
+                    {% endfor %}
+                    <br>
+
+                    {{ form.languages.label }}<br>
+                    {{ form.languages }}<br>
+                    {% for error in form.languages.errors %}
+                        <span style="color: red;">[{{ error }}]</span>
+                    {% endfor %}
+                    <br>
+
+                    {{ form.fields.label }}<br>
+                    {{ form.fields }}<br>
+                    {% for error in form.fields.errors %}
+                        <span style="color: red;">[{{ error }}]</span>
+                    {% endfor %}
+                    <br>
+
+                    {{ form.submit(class="button") }}
+                </form>
+            </div>
+        </div>
+        <br>
+        <hr>
+    {% endif %}
+{% endblock %}

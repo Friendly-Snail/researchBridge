@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block app_content %}
+    {% if current_user.id == user.id %}
+    <br>
+    <h1>{{ user.firstName }} {{ user.lastName }}'s Profile <a title="Edit Profile" href="{{url_for('routes.editProfile')}}"><img class="icon-hover" src="{{ url_for('static', filename = 'img//edit.png' )}}"></a></h1>
+    {% else %}
+    <h1>{{ user.firstName }} {{ user.lastName }}'s Profile</h1>
+    {% endif %}
+    <h3>Info:</h3>
+    {% if user.title %}
+        <h4>Title: {{ user.title }}</h4>
+    {%endif%}
+    <p><b>Username: </b> {{ user.username }}</p>
+    <p><b>Department: </b> {{ user.department.name }}</p>
+    <p><b>Contact at: </b> {{ user.email }}</p>
+    {% if user.bio %}
+        <h4>Bio:</h4>
+        <p>{{user.bio}}</p>
+    {%endif%}
+    <br>
+    <h3>Positions</h3>
+    <div class="research-positions">
+        <table class="table table-hover included-table">
+            <tr valign="center">
+                <td width="10%">
+                    <p><b>Position</b></p>
+                </td>
+                <td width="15%">
+                    <p><b>Professor Name</b></p>
+                </td>
+                <td width="10%">
+                    <p><b>Weekly Hours</b></p>
+                </td>
+                <td width="30%">
+                    <p><b>Description</b></p>
+                </td>
+                <td width="10%">
+                    <p><b>Languages</b></p>
+                </td>
+                <td width="15%">
+                    <p><b>Fields</b></p>
+            </td>
+            <td width="10%"></td>
+            </tr>
+        </table>
+    </div>
+    {% if positions %}
+        {% for position in positions %}
+            {% include '_position.html' %}
+        {% endfor %}
+    {% else %}
+        <div>You do not own any positions. <a href="{{url_for('routes.createPosition')}}">Try creating one!</a></div>
+    {% endif %}
+
+{% endblock %}

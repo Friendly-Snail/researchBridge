@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block app_content %}
+    <h1>Unverified Professors</h1>
+    {% for professor in professors %}
+       {% include '_professor.html' %}
+    {% endfor %}
+    
+{% endblock %}

@@ -1,0 +1,35 @@
+<!-- student presses view application button after submitting application -->
+
+<!-- student should be able to view decision status -->
+
+{% extends "base.html" %}
+
+{% block title %}
+    View Application
+{% endblock %}
+
+{% block app_content %}
+    <h1>View Application: {{ application.position.title }}</h1>
+    
+    <h3>Apply Date</h3>
+    <p>{{ moment(application.applyDate).format('LL') }}</p>
+
+    <h3>Recomending Professor</h3>
+    <p>{{application.recomendingProfName}}</p>
+    <p>{{application.recomendingProfEmail}}</p>
+    
+    <!-- view cover letter -->
+    <h3>Cover Letter</h3>
+    <p>{{ application.statement }}</p>
+
+    <!-- be able to redownload resume (like canvas) -->
+
+    <hr>
+
+    <!-- view application status -->
+    <h3>Status</h3>
+    <p>{{ application.status }}</p>
+    <h4>Most Recent Decision Date</h4>
+    <p>{{ moment(application.decisionDate).format('LL') }}</p>
+
+{% endblock %}

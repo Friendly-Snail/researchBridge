@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block app_content %}
+    <h1>Edit Professor Profile</h1>
+    {% if form %}
+        <div class="row">
+            <div class="col-md-4">
+                {{ wtf.quick_form(form, action="") }}
+            </div>
+        </div>
+        <br>
+        <a href="{{url_for('auth.changePassword')}}", class="button"><img src="{{ url_for('static', filename = 'img//key.png' )}}">Edit Password</a>
+    {% endif %}
+{% endblock %}

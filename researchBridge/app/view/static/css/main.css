@@ -1,0 +1,604 @@
+/* 1. DESIGN TOKENS
+   Custom properties hold reusable values. Change a brand color here and every
+   rule using that variable will update automatically. */
+:root {
+    --color-navy: #102a43;
+    --color-blue: #2563eb;
+    --color-blue-dark: #1d4ed8;
+    --color-blue-soft: #eff6ff;
+    --color-text: #172033;
+    --color-text-muted: #64748b;
+    --color-border: #dbe3ee;
+    --color-surface: #ffffff;
+    --color-background: #f5f7fb;
+    --color-success: #16815d;
+    --color-warning: #a65f00;
+    --color-danger: #c2414b;
+    --border-radius: 14px;
+    --box-shadow: 0 10px 30px rgba(15, 42, 67, 0.08);
+}
+
+/* 2. GLOBAL / BASE STYLES */
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--color-text);
+    background: var(--color-background);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--color-blue-dark);
+}
+
+a:hover,
+a:focus {
+    color: #173ea5;
+    text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--color-navy);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* clamp() keeps the main heading responsive without extra media queries. */
+h1 {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+p {
+    font-weight: 400;
+}
+
+/* 3. NAVIGATION
+   Combining .site-nav with Bootstrap classes limits overrides to this navbar. */
+.site-nav.navbar {
+    min-height: 68px;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--color-navy);
+    box-shadow: 0 3px 14px rgba(15, 42, 67, 0.2);
+}
+
+.site-nav .navbar-brand {
+    height: 68px;
+    padding: 20px 15px;
+    color: #ffffff !important;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+/* Small square containing the "R" beside the site name. */
+.brand-mark {
+    display: inline-grid;
+    width: 31px;
+    height: 31px;
+    margin: -6px 9px -6px 0;
+    place-items: center;
+    border-radius: 9px;
+    background: #60a5fa;
+    color: var(--color-navy);
+}
+
+.site-nav .navbar-nav > li > a {
+    padding-top: 24px;
+    padding-bottom: 24px;
+    color: #dbeafe !important;
+    font-weight: 600;
+}
+
+.site-nav .navbar-nav > li > a:hover,
+.site-nav .navbar-nav > li > a:focus {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Bootstrap shows this menu button on mobile. */
+.site-nav .navbar-toggle {
+    margin-top: 17px;
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.site-nav .navbar-toggle .icon-bar {
+    background: #ffffff;
+}
+
+.nav-glyph {
+    margin-right: 7px;
+}
+
+/* 4. PAGE LAYOUT AND HEADINGS */
+.site-main {
+    padding-top: 42px;
+    padding-bottom: 64px;
+}
+
+/* Places a heading and its primary action beside each other. */
+.page-header-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+/* Small uppercase label displayed above a main heading. */
+.eyebrow {
+    margin: 0 0 6px;
+    color: var(--color-blue-dark);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.page-title {
+    margin: 0;
+}
+
+.page-subtitle {
+    max-width: 720px;
+    margin: 8px 0 0;
+    color: var(--color-text-muted);
+    font-size: 17px;
+}
+
+.section-heading {
+    margin: 34px 0 16px;
+}
+
+/* 5. SHARED CARDS
+   These components share one visual foundation to keep the UI consistent. */
+.panel-card,
+.form-card,
+.detail-card,
+.filter-card,
+.auth-card,
+.empty-state {
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background: var(--color-surface);
+    box-shadow: var(--box-shadow);
+}
+
+.panel-card,
+.detail-card,
+.filter-card,
+.form-card {
+    padding: 24px;
+}
+
+.auth-shell {
+    max-width: 560px;
+    margin: 24px auto;
+}
+
+.auth-card {
+    padding: 34px;
+}
+
+.auth-card h1 {
+    margin-top: 0;
+}
+
+.auth-links {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+}
+
+/* 6. BUTTONS
+   Covers Bootstrap buttons, the old .button class, and WTForms submits. */
+.btn,
+.button,
+input[type="submit"],
+button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 9px 16px;
+    border: 1px solid var(--color-blue);
+    border-radius: 9px;
+    outline: 0;
+    background: var(--color-blue);
+    color: #ffffff !important;
+    font-weight: 700;
+    line-height: 1.3;
+    transition: transform 0.15s ease,
+                background 0.15s ease,
+                box-shadow 0.15s ease;
+}
+
+.btn:hover,
+.button:hover,
+input[type="submit"]:hover,
+button[type="submit"]:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-blue-dark);
+    background: var(--color-blue-dark);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+}
+
+/* Secondary actions are intentionally quieter than the primary action. */
+.btn-secondary {
+    border-color: var(--color-border);
+    background: #ffffff;
+    color: var(--color-navy) !important;
+}
+
+.btn-secondary:hover {
+    border-color: #b9c7d8;
+    background: #f8fafc;
+}
+
+.btn-danger {
+    border-color: var(--color-danger);
+    background: var(--color-danger);
+}
+
+.btn-sm {
+    min-height: 34px;
+    padding: 6px 11px;
+    font-size: 13px;
+}
+
+/* 7. FORMS */
+.form-control,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #c7d2e0;
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--color-text);
+    box-shadow: none;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+/* A visible focus ring helps keyboard users locate the active field. */
+.form-control:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--color-blue);
+    outline: 3px solid rgba(37, 99, 235, 0.14);
+    box-shadow: none;
+}
+
+label,
+.control-label {
+    margin-bottom: 7px;
+    color: var(--color-navy);
+    font-weight: 700;
+}
+
+.form-group,
+.forminput {
+    margin-bottom: 18px;
+}
+
+.forminput p {
+    margin-bottom: 6px;
+}
+
+.field-error {
+    display: block;
+    margin-top: 5px;
+    color: var(--color-danger);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* 8. ALERTS */
+.alert {
+    border: 0;
+    border-radius: 10px;
+    box-shadow: var(--box-shadow);
+}
+
+.alert-info {
+    background: var(--color-blue-soft);
+    color: #1e429f;
+}
+
+/* 9. RESEARCH-POSITION CARDS */
+.positions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.position-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 22px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background: #ffffff;
+    box-shadow: 0 5px 20px rgba(15, 42, 67, 0.06);
+    transition: transform 0.18s ease,
+                box-shadow 0.18s ease,
+                border-color 0.18s ease;
+}
+
+.position-card:hover {
+    transform: translateY(-3px);
+    border-color: #b8cae3;
+    box-shadow: var(--box-shadow);
+}
+
+.position-card__header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.position-card__title {
+    margin: 0 0 4px;
+    font-size: 21px;
+}
+
+.position-card__professor {
+    color: var(--color-text-muted);
+}
+
+/* Limit long descriptions to three lines to keep card heights consistent. */
+.position-card__description {
+    display: -webkit-box;
+    margin: 17px 0;
+    overflow: hidden;
+    color: #42526a;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.position-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: 17px;
+    border-top: 1px solid #edf1f6;
+}
+
+.hours {
+    color: var(--color-text-muted);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tag {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--color-blue-soft);
+    color: #2452a3;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.tag-field {
+    background: #eefbf5;
+    color: #087451;
+}
+
+/* 10. FILTERS */
+.filter-card {
+    position: sticky;
+    top: 90px;
+}
+
+.filter-card h3 {
+    margin-top: 0;
+}
+
+.filter-card ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+.filter-card li {
+    margin: 9px 0;
+}
+
+.filter-card input[type="checkbox"] {
+    margin-right: 7px;
+}
+
+/* 11. PROFILES, STATUS, AND DETAIL PAGES */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Pending is the default application-status appearance. */
+.status-badge {
+    display: inline-flex;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #fff7e6;
+    color: var(--color-warning);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* Attribute selectors change the badge based on data-status in the HTML. */
+.status-badge[data-status="Accepted"] {
+    background: #eafaf3;
+    color: var(--color-success);
+}
+
+.status-badge[data-status="Rejected"] {
+    background: #fff0f1;
+    color: var(--color-danger);
+}
+
+.empty-state {
+    padding: 36px;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.empty-state h3 {
+    margin-top: 0;
+}
+
+/* Preserve line breaks entered in a position description. */
+.detail-body {
+    white-space: pre-line;
+}
+
+/* The adjacent-sibling selector adds dividers only between sections. */
+.detail-section + .detail-section {
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-border);
+}
+
+/* 12. TABLES AND LEGACY HELPERS
+   These rules support original templates that still use table layouts. */
+.included-table,
+.top-of-table {
+    margin-bottom: 0;
+    background: #ffffff;
+}
+
+.top-of-table {
+    font-weight: 700;
+}
+
+a.clickable-row {
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.table > tbody > tr > td,
+.table > tbody > tr > th {
+    padding: 13px;
+    border-color: var(--color-border);
+    vertical-align: middle;
+}
+
+.table-hover > tbody > tr:hover {
+    background: #f8fbff;
+}
+
+.category {
+    font-weight: 700;
+}
+
+.icon-hover {
+    filter: none;
+    opacity: 0.8;
+    transition: opacity 0.15s ease;
+}
+
+.icon-hover:hover {
+    filter: none;
+    opacity: 1;
+}
+
+/* 13. FOOTER */
+.site-footer {
+    padding: 22px 0;
+    border-top: 1px solid var(--color-border);
+    background: #ffffff;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+/* 14. RESPONSIVE AND ACCESSIBILITY RULES */
+
+/* Tablets: display one position card per row and unstick the filter panel. */
+@media (max-width: 991px) {
+    .positions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-card {
+        position: static;
+        margin-bottom: 22px;
+    }
+}
+
+/* Phones: stack horizontal layouts and reduce large container padding. */
+@media (max-width: 767px) {
+    .site-nav .navbar-nav > li > a {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .site-main {
+        padding-top: 28px;
+    }
+
+    .page-header-row,
+    .position-card__footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-card,
+    .panel-card,
+    .detail-card,
+    .filter-card,
+    .form-card {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+    }
+}
+
+/* Respect the user's operating-system preference for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}

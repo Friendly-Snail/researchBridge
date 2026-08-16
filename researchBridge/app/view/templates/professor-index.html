@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+<!--
+    Extending base.html gives this dashboard the shared navigation, flash
+    messages, styles, scripts, content container, and footer.
+-->
+
+
+<!-- ============================= PAGE TITLE ============================= -->
+{% block title %}
+    Your Research Positions | Research Bridge
+{% endblock %}
+
+
+<!-- ============================= PAGE CONTENT =========================== -->
+{% block app_content %}
+    <!--
+        This header introduces the dashboard and places its primary action
+        beside the page title on larger screens. main.css stacks them on phones.
+    -->
+    <header class="page-header-row">
+        <div>
+            <!-- The eyebrow provides short context above the main heading. -->
+            <p class="eyebrow">Professor dashboard</p>
+
+            <!-- A page should normally have one primary h1 heading. -->
+            <h1 class="page-title">Your research positions</h1>
+
+            <p class="page-subtitle">
+                Manage your openings and review student interest.
+            </p>
+        </div>
+
+        <!--
+            This is the page's primary action, so it uses the standard blue
+            button style instead of the quieter secondary style.
+        -->
+        <a
+            class="btn"
+            href="{{ url_for('routes.createPosition') }}"
+        >
+            <!-- The icon is decorative because the link already has text. -->
+            <span
+                class="glyphicon glyphicon-plus"
+                aria-hidden="true"
+            ></span>
+            New position
+        </a>
+    </header>
+
+    <!--
+        A non-empty positions collection is truthy in Jinja. An empty
+        collection is falsy and therefore displays the alternative below.
+    -->
+    {% if positions %}
+        <!-- Label this region so screen-reader users know what it contains. -->
+        <section
+            class="positions-grid"
+            aria-label="Your research positions"
+        >
+            <!-- Repeat the reusable position-card partial for every position. -->
+            {% for position in positions %}
+                <!--
+                    The included partial automatically receives the current
+                    loop's position variable from this template's context.
+                -->
+                {% include '_position.html' %}
+            {% endfor %}
+        </section>
+    {% else %}
+        <!--
+            An explicit empty state explains why no cards appear and gives the
+            professor a useful next step instead of showing a blank page.
+        -->
+        <section
+            class="empty-state"
+            aria-labelledby="empty-state-heading"
+        >
+            <!-- h2 follows the page's h1 in the document heading hierarchy. -->
+            <h2 id="empty-state-heading">No positions yet</h2>
+
+            <p>
+                Create your first listing to begin connecting with students.
+            </p>
+
+            <a
+                class="btn"
+                href="{{ url_for('routes.createPosition') }}"
+            >
+                Create a position
+            </a>
+        </section>
+    {% endif %}
+{% endblock %}

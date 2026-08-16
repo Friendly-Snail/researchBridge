@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Apply to Research Position
+{% endblock %}
+
+{% block app_content %}
+    <h1>Apply to Research Position</h1>
+    <form action="{{ url_for('routes.apply', positionId=positionId) }}" method="post">
+        {{ form.hidden_tag() }}
+
+        <div style="margin-bottom: 20px;">
+            <!-- Professor Info -->
+            <div>
+                <strong>Professor</strong><br>
+                {{ professorName }}<br>
+                {{ professorEmail }}
+            </div>
+        </div>
+
+        {{ form.professorName.label }}<br>
+        {{ form.professorName }}<br>
+        {% for error in form.professorName.errors %}
+            <span style="color: red;">[{{ error }}]</span><br>
+        {% endfor %}
+        <br>
+
+        {{ form.professorEmail.label }}<br>
+        {{ form.professorEmail }}<br>
+        {% for error in form.professorEmail.errors %}
+            <span style="color: red;">[{{ error }}]</span><br>
+        {% endfor %}
+        <br>
+
+        {{ form.coverLetter.label }}<br>
+        {{ form.coverLetter(rows="5", cols="50") }}<br>
+        {% for error in form.coverLetter.errors %}
+            <span style="color: red;">[{{ error }}]</span><br>
+        {% endfor %}
+        <br>
+
+        <input type="submit" value="Submit Application">
+    </form>
+
+    <!-- Link back to Student Index -->
+    <p><a href="{{ url_for('routes.index') }}">Back to Student Index</a></p>
+
+    <!-- Link back to View Research Position -->
+    <p><a href="{{ url_for('routes.position', positionId=positionId) }}">Back to View Research Position</a></p>
+{% endblock %}

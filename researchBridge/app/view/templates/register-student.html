@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block app_content %}
+    <h1>Register as Student</h1>
+
+    {% if form %}
+        <div class="row">
+            <div class="col-md-4">
+                {{ wtf.quick_form(form, action="") }}
+            </div>
+        </div>
+    {% endif %}
+    <br>
+    <a href="{{ url_for('auth.login') }}" class = "button"> Back to Login </a>
+{% endblock %}

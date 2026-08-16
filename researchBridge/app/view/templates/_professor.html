@@ -1,0 +1,25 @@
+<table>
+    <tr>
+        <td>
+            <p>
+            {% if professor.title %}
+                {{professor.title}}
+            {%endif%}
+            {{professor.firstName}} {{professor.lastName}}
+            </p>
+        </td>
+        <td>
+            {{professor.email}}
+        </td>
+        <td>
+            <form action="{{url_for('auth.verifyProfessor',professorId=professor.id)}}" method="post">
+                <button type="submit" style="background-color: green;">Verify</button>
+            </form>
+        </td>
+        <td>
+            <form action="{{url_for('auth.removeProfessor',professorId=professor.id)}}" method="post">
+                <button type="submit" style="background-color: red;">Remove</button>
+            </form>
+        </td>
+    </tr>
+</table>
